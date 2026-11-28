@@ -54,6 +54,7 @@ Reports & Analytics
 The application provides role-based access so that authorized users can interact with the system according to their responsibilities.
 
 ✨ Features
+
 👥 Lead Management
 Create and manage potential patient leads
 Track lead information
@@ -61,6 +62,7 @@ Update lead status
 Follow up with prospective patients
 Convert leads into patients
 Centralized lead management
+
 🧑‍⚕️ Patient Management
 Create patient records
 View patient information
@@ -68,30 +70,35 @@ Update patient details
 Associate patients with appointments and treatments
 Centralized patient data management
 Protected access to patient information
+
 📅 Appointment Management
 Schedule appointments
 Manage appointment information
 Track appointment status
 Associate appointments with patients
 Centralized appointment workflow
+
 🦷 Treatment Management
 Create treatment records
 Track ongoing treatments
 Associate treatments with patients
 Maintain treatment-related information
 Monitor treatment progress
+
 📈 Treatment Progress Tracking
 Record treatment progress
 Maintain progress logs
 Track changes throughout treatment
 View historical progress information
 Associate progress updates with relevant treatments
+
 💳 Payment Management
 Record patient payments
 Track payment information
 Associate payments with treatments
 Monitor payment status
 Improve visibility into clinic revenue
+
 📊 Reports & Analytics
 
 The dashboard provides centralized insights into clinic operations.
