@@ -8,6 +8,10 @@ The system provides a unified platform for managing leads, patients, appointment
 
 It was developed as a **Major Capstone Project during my Web Development Internship with LaunchED Global**, with a focus on practical full-stack development, secure authentication, API integration, database design, testing, debugging, and cloud deployment.
 
+To explore the application's features, use the following demo credentials:
+Username: admin@careflow.com
+Password: Admin123@
+
 > **Live Application:** https://careflow-green.vercel.app
 >
 > **Backend API:** https://careflow-i56g.onrender.com
