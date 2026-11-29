@@ -2,654 +2,259 @@
 
 ### Smart Appointment & Lead Management System for Clinics
 
-CareFlow is a full-stack healthcare management platform designed to help clinics centralize and streamline their day-to-day operations.
+![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react)
+![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql)
+![Vercel](https://img.shields.io/badge/Vercel-Frontend-black?logo=vercel)
 
-The system provides a unified platform for managing leads, patients, appointments, treatments, payments, treatment progress, reports, and analytics.
+CareFlow is a full-stack healthcare management platform that centralizes clinic operations, from initial patient enquiries to appointments, treatments, payments, and operational analytics.
 
-It was developed as a **Major Capstone Project during my Web Development Internship with LaunchED Global**, with a focus on practical full-stack development, secure authentication, API integration, database design, testing, debugging, and cloud deployment.
+Developed as a **Major Capstone Project during my Web Development Internship with LaunchED Global**, CareFlow demonstrates practical experience in full-stack development, REST API integration, relational database design, authentication, testing, debugging, and cloud deployment.
 
-To explore the application's features, use the following demo credentials:
+## Live Demo
 
->Username: admin@careflow.com
->Password: Admin123@
+| Resource | Link |
+| --- | --- |
+| Live application | [Launch CareFlow](https://careflow-green.vercel.app) |
+| Backend API | [Render API](https://careflow-i56g.onrender.com) |
+| Source code | [GitHub repository](https://github.com/santhipriyan2007/careflow) |
 
-> **Live Application:** https://careflow-green.vercel.app
->
-> **Backend API:** https://careflow-i56g.onrender.com
+### Administrator Access
 
----
+To explore the application, open the [live application](https://careflow-green.vercel.app) and sign in using the following credentials:
 
-## 📌 Overview
+| Field | Value |
+| --- | --- |
+| Email | `admin@careflow.com` |
+| Password | `Admin123@` |
 
-Many small and medium-sized clinics rely on a combination of spreadsheets, WhatsApp conversations, paper records, and manual registers to manage their operations.
+> This account has administrative privileges. Please use it for evaluation only and avoid modifying or deleting existing records. Public administrator access is intended only for an isolated portfolio deployment containing synthetic data.
 
-This can result in:
+## Overview
 
-- Missed appointments
-- Poor lead follow-up
-- Scattered patient information
-- Difficulty tracking treatment progress
-- Manual payment tracking
-- Limited visibility into clinic performance
-- Increased possibility of human error
+Small and medium-sized clinics often manage appointments, patient records, enquiries, and payments across disconnected tools. CareFlow brings these workflows into a single dashboard, improving visibility and reducing manual record management.
 
-CareFlow addresses these challenges by bringing essential clinic management workflows into a centralized web application.
+**Core workflow:**
 
-### Core Workflow
+```mermaid
+flowchart LR
+    A[Lead] --> B[Patient] --> C[Appointment] --> D[Treatment]
+    D --> E[Progress Tracking] --> F[Payment] --> G[Reports & Analytics]
+```
 
-Lead
-  ↓
-Patient
-  ↓
-Appointment
-  ↓
-Treatment
-  ↓
-Progress Tracking
-  ↓
-Payment
-  ↓
-Reports & Analytics
+## Key Features
 
-The application provides role-based access so that authorized users can interact with the system according to their responsibilities.
+| Module | Functionality |
+| --- | --- |
+| Lead management | Capture enquiries, update lead status, manage follow-ups, and convert leads into patients. |
+| Patient management | Create, view, and update patient records and associated information. |
+| Appointment management | Schedule appointments and track appointment status. |
+| Treatment management | Maintain treatment records and associate treatments with patients. |
+| Progress tracking | Record treatment updates and view historical progress. |
+| Payment management | Record payments, associate them with treatments, and monitor payment status. |
+| Reports and analytics | Visualize operational statistics and summaries using Recharts. |
+| User management | Authenticate users and restrict functionality according to assigned roles. |
 
-✨ Features
+## Application Screenshots
 
-👥 Lead Management
-Create and manage potential patient leads
-Track lead information
-Update lead status
-Follow up with prospective patients
-Convert leads into patients
-Centralized lead management
+| Landing Page | Login |
+| :---: | :---: |
+| <img src="docs/screenshots/landing-page.png.png" alt="Landing Page" width="420"> | <img src="docs/screenshots/login-page.png.png" alt="Login" width="420"> |
 
-🧑‍⚕️ Patient Management
-Create patient records
-View patient information
-Update patient details
-Associate patients with appointments and treatments
-Centralized patient data management
-Protected access to patient information
+| Dashboard | Lead Management |
+| :---: | :---: |
+| <img src="docs/screenshots/dashboard.png.png" alt="Dashboard" width="420"> | <img src="docs/screenshots/leads-page.png.png" alt="Lead Management" width="420"> |
 
-📅 Appointment Management
-Schedule appointments
-Manage appointment information
-Track appointment status
-Associate appointments with patients
-Centralized appointment workflow
+| Patient Management | Appointment Management |
+| :---: | :---: |
+| <img src="docs/screenshots/patients-page.png.png" alt="Patient Management" width="420"> | <img src="docs/screenshots/appointments-page.png.png" alt="Appointment Management" width="420"> |
 
-🦷 Treatment Management
-Create treatment records
-Track ongoing treatments
-Associate treatments with patients
-Maintain treatment-related information
-Monitor treatment progress
+| Treatment Management | Treatment Progress |
+| :---: | :---: |
+| <img src="docs/screenshots/treatments-page.png.png" alt="Treatment Management" width="420"> | <img src="docs/screenshots/treatmentlogs-page.png.png" alt="Treatment Progress" width="420"> |
 
-📈 Treatment Progress Tracking
-Record treatment progress
-Maintain progress logs
-Track changes throughout treatment
-View historical progress information
-Associate progress updates with relevant treatments
+| Payment Management | Reports & Analytics |
+| :---: | :---: |
+| <img src="docs/screenshots/payments-page.png.png" alt="Payment Management" width="420"> | <img src="docs/screenshots/reports-page.png.png" alt="Reports & Analytics" width="420"> |
 
-💳 Payment Management
-Record patient payments
-Track payment information
-Associate payments with treatments
-Monitor payment status
-Improve visibility into clinic revenue
+## Technology Stack
 
-📊 Reports & Analytics
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, Vite, JavaScript, Tailwind CSS |
+| Navigation and API integration | React Router, Axios |
+| Data visualization | Recharts |
+| Backend | Node.js, Express.js, REST APIs |
+| Database | Supabase, PostgreSQL |
+| Authentication and authorization | JWT, bcrypt, role-based access control |
+| Deployment | Vercel, Render, Supabase |
+| Version control | Git, GitHub |
 
-The dashboard provides centralized insights into clinic operations.
+## System Architecture
 
-Analytics include:
+```mermaid
+flowchart TD
+    U[User] --> F[React / Vite - Vercel]
+    F <-->|HTTPS / REST API| B[Express.js - Render]
+    B --> M[Authentication and Authorization Middleware]
+    M --> R[Routes and Controllers]
+    R --> S[Business Logic / Services]
+    S <--> D[(Supabase PostgreSQL)]
+```
 
-Patient statistics
-Lead statistics
-Appointment information
-Treatment information
-Payment information
-Operational summaries
-Visual data representation
+The frontend handles presentation and user interaction, while the backend manages authentication, authorization, business logic, and database operations. PostgreSQL provides persistent relational storage for clinic records.
 
-Charts and visualizations are implemented using Recharts.
+## Authentication and Security
 
-🔐 Authentication & Security
+- JWT-based authentication and protected API endpoints.
+- bcrypt password hashing.
+- Protected frontend routes and role-based authorization.
+- Environment-based secret management.
+- Restricted exposure of sensitive user information in API responses.
+- Administrative safeguard preventing deletion of the last remaining administrator.
 
-CareFlow includes authentication and authorization mechanisms to protect application functionality.
+These measures demonstrate foundational application security practices; they do not establish healthcare regulatory compliance or production readiness.
 
-Security Features
-JWT-based authentication
-bcrypt password hashing
-Protected API routes
-Protected frontend routes
-Role-based access control
-Secure authentication flow
-Sensitive user information excluded from unnecessary API responses
-Administrative safeguards
-Administrative Protection
+## Project Structure
 
-The application includes a safeguard that prevents deletion of the last remaining administrator account, helping avoid accidental loss of administrative access.
-
-🏗 System Architecture
-
-CareFlow follows a traditional full-stack architecture with a React frontend, Node.js/Express backend, and Supabase PostgreSQL database.
-
-                    ┌──────────────────────┐
-                    │     React / Vite     │
-                    │       Vercel         │
-                    └──────────┬───────────┘
-                               │
-                         HTTP / REST API
-                               │
-                               ↓
-                    ┌──────────────────────┐
-                    │    Node.js /         │
-                    │    Express.js        │
-                    │       Render         │
-                    └──────────┬───────────┘
-                               │
-                    ┌──────────┴───────────┐
-                    │                      │
-                    ↓                      ↓
-             ┌──────────────┐      ┌──────────────┐
-             │   Services   │      │ Middleware   │
-             └──────┬───────┘      └──────────────┘
-                    │
-                    ↓
-             ┌──────────────┐
-             │   Supabase   │
-             │  PostgreSQL  │
-             └──────────────┘
-🔄 Application Flow
-User
- ↓
-React Frontend
- ↓
-API Request
- ↓
-Express.js Backend
- ↓
-Authentication / Authorization
- ↓
-Routes
- ↓
-Controllers
- ↓
-Database Operations
- ↓
-Supabase PostgreSQL
- ↓
-API Response
- ↓
-React UI
-
-This separation keeps the frontend, backend, authentication, business logic, and database responsibilities organized.
-
-🛠 Technology Stack
-Frontend
-React.js
-Vite
-Tailwind CSS
-JavaScript
-Axios
-React Router
-Recharts
-Backend
-Node.js
-Express.js
-JavaScript
-REST APIs
-JWT
-bcrypt
-Database
-Supabase
-PostgreSQL
-Deployment
-Vercel — Frontend
-Render — Backend
-Supabase — Database
-📁 Project Structure
+```text
 careflow/
-│
 ├── frontend/
 │   ├── src/
 │   ├── public/
 │   └── package.json
-│
 ├── backend/
 │   ├── src/
 │   ├── routes/
 │   ├── controllers/
 │   ├── middleware/
 │   └── package.json
-│
 ├── docs/
 │   ├── screenshots/
 │   └── architecture/
-│
 └── README.md
-🔌 Backend API
+```
 
-The backend provides REST APIs for the application's major workflows.
+## REST API
 
-The API is hosted on Render:
+The Express backend provides endpoints for authentication, user management, leads, patients, appointments, treatments, progress records, payments, and reporting.
 
-Backend API
+**Hosted backend:** https://careflow-i56g.onrender.com
 
-https://careflow-i56g.onrender.com
+Refer to the backend source code for endpoint definitions, request formats, and authorization requirements.
 
-Major API functionality includes:
+## Getting Started
 
-Authentication
-User management
-Lead management
-Patient management
-Appointment management
-Treatment management
-Treatment progress tracking
-Payment management
-Reports
-Analytics
+### Prerequisites
 
-The exact routes and implementation can be explored in the backend source code.
+- Node.js and npm
+- Git
+- A Supabase project with the required database schema and access policies configured
 
-💻 Local Development
-Prerequisites
+### 1. Clone the repository
 
-Make sure the following are installed:
-
-Node.js
-npm
-Git
-Supabase project
-Clone Repository
-git clone <repository-url>
+```bash
+git clone https://github.com/santhipriyan2007/careflow.git
 cd careflow
-⚙️ Backend Setup
+```
 
-Navigate to the backend:
+### 2. Configure the backend
 
+```bash
 cd backend
-
-Install dependencies:
-
 npm install
+```
 
-Create a .env file:
+Create a `.env` file inside `backend/`:
 
-SUPABASE_URL=
-SUPABASE_ANON_KEY=
-JWT_SECRET=
+```env
+SUPABASE_URL=your_supabase_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
+JWT_SECRET=your_secure_random_secret
 PORT=5000
+```
 
-Start the backend development server:
+Start the backend:
 
+```bash
 npm run dev
+```
 
-Local backend:
+Backend: `http://localhost:5000`
 
-http://localhost:5000
-🎨 Frontend Setup
+### 3. Configure the frontend
 
-Open another terminal and navigate to the frontend:
+In a separate terminal, from the repository root:
 
+```bash
 cd frontend
-
-Install dependencies:
-
 npm install
+```
 
-Create a frontend .env file:
+Create a `.env` file inside `frontend/`:
 
+```env
 VITE_API_URL=http://localhost:5000/api
+```
 
 Start the frontend:
 
+```bash
 npm run dev
+```
 
-The frontend will normally be available at:
+Frontend: `http://localhost:5173`
 
-http://localhost:5173
-🔑 Environment Variables
+> Never commit real environment secrets to GitHub. Database initialization and initial account provisioning must match the backend implementation.
 
-The application uses environment variables for configuration and sensitive credentials.
+## Deployment
 
-Backend
-SUPABASE_URL=
-SUPABASE_ANON_KEY=
-JWT_SECRET=
-PORT=5000
-Frontend
-VITE_API_URL=http://localhost:5000/api
+| Component | Platform |
+| --- | --- |
+| React frontend | Vercel |
+| Express backend | Render |
+| PostgreSQL database | Supabase |
 
-Sensitive credentials should never be committed to GitHub.
+Production environment variables are configured separately on the respective hosting platforms.
 
-For production, environment variables are configured separately through the respective deployment platforms.
+## Testing and Validation
 
-☁️ Production Deployment
+The following areas were tested during development:
 
-CareFlow is deployed using a simple cloud architecture.
+- Authentication, registration, login, JWT validation, and authorization.
+- CRUD operations, form handling, and data validation across core modules.
+- Frontend/backend integration, protected navigation, and dashboard visualizations.
+- Password hashing, sensitive data handling, and last-admin protection.
+- Deployment configuration and production connectivity.
 
-React / Vite
-     ↓
-  Vercel
-     ↓
- HTTPS API
-     ↓
-  Render
-     ↓
-Node.js / Express
-     ↓
-Supabase PostgreSQL
-Frontend
+## Engineering Experience
 
-The React/Vite frontend is deployed on Vercel.
+Building CareFlow provided hands-on experience in:
 
-Live Application:
+- Designing relational data models for interconnected clinic workflows.
+- Developing and integrating REST APIs with a React frontend.
+- Implementing authentication and role-based authorization across application layers.
+- Debugging routing, database operations, API requests, and deployment configuration.
+- Building operational dashboards and deploying a complete full-stack application.
 
-https://careflow-green.vercel.app
+AI-assisted tools were used for learning, exploring implementation approaches, and troubleshooting during development.
 
-Backend
+## Limitations and Future Improvements
 
-The Node.js/Express backend is deployed on Render.
-
-Backend API:
-
-https://careflow-i56g.onrender.com
-
-Database
-
-Supabase PostgreSQL is used for persistent application data.
-
-🧪 Testing & Validation
-
-CareFlow was tested throughout development to verify the major application workflows.
-
-Testing included:
-
-Authentication
-User registration
-User login
-JWT authentication
-Protected routes
-Authorization
-Role-based access
-Data Management
-CRUD operations
-Form submission
-Data validation
-Patient management
-Lead management
-Appointment management
-Treatment management
-Payment management
-Security
-Password hashing
-Protected API endpoints
-Sensitive data handling
-JWT validation
-Administrative account protection
-Frontend
-API integration
-Form handling
-Protected navigation
-Dashboard functionality
-Data visualization
-Error handling
-Deployment
-Frontend deployment
-Backend deployment
-Frontend/backend communication
-Environment configuration
-Production debugging
-🔒 Security Considerations
-
-Security was considered throughout the development of CareFlow.
-
-Implemented measures include:
-
-bcrypt password hashing
-JWT-based authentication
-Protected routes
-Role-based authorization
-Environment-based secret management
-Restricted access to protected resources
-Reduced exposure of sensitive user information
-Last-admin deletion safeguard
-
-Production healthcare systems would require significantly stronger security, privacy, compliance, auditing, monitoring, and regulatory controls than those implemented in this portfolio project.
-
-💡 Key Engineering Decisions
-Why React?
-
-React provides a component-based architecture that makes it suitable for building an interactive dashboard-driven application with multiple workflows.
-
-Why Node.js and Express?
-
-Node.js and Express provide a lightweight and flexible environment for building REST APIs and handling backend business logic.
-
-Why Supabase?
-
-Supabase provides PostgreSQL database infrastructure with a simple developer experience, making it suitable for a portfolio-scale full-stack application.
-
-Why JWT?
-
-JWT provides a straightforward mechanism for authenticating users and protecting API endpoints in a stateless REST API architecture.
-
-Why bcrypt?
-
-Passwords should never be stored as plain text.
-
-bcrypt is used to securely hash user passwords before storing them in the database.
-
-Why Vercel and Render?
-
-Vercel provides a convenient deployment platform for the React frontend, while Render provides a straightforward environment for deploying the Node.js backend.
-
-Together they provide a simple and practical deployment architecture for the project.
-
-🚧 Development Challenges & Lessons Learned
-
-Building CareFlow provided hands-on experience with several real-world software engineering challenges.
-
-API Integration
-
-Connecting the React frontend with the Express backend required careful handling of API requests, responses, authentication tokens, and error states.
-
-Authentication
-
-Implementing JWT authentication required coordinating:
-
-Login
-Token generation
-Token storage
-Protected frontend routes
-Protected backend routes
-Authorization
-Database Design
-
-The application required designing relationships between entities such as:
-
-Leads
-Patients
-Appointments
-Treatments
-Payments
-Progress records
-Users
-Debugging
-
-Development involved identifying and resolving issues related to:
-
-Routing
-API integration
-Authentication
-Database operations
-Environment variables
-Deployment
-Frontend/backend communication
-Deployment
-
-Deploying the application provided practical experience with:
-
-Vercel
-Render
-Production environment variables
-Backend/frontend communication
-Cloud deployment debugging
-🎯 Skills Demonstrated
-
-CareFlow demonstrates practical experience with:
-
-Full-stack web development
-React.js
-Node.js
-Express.js
-REST API development
-PostgreSQL
-Supabase
-JWT authentication
-bcrypt
-Role-based access control
-CRUD operations
-API integration
-Form handling
-Database design
-Dashboard development
-Data visualization
-Cloud deployment
-Debugging
-Git & GitHub
-Software development lifecycle
-📚 What I Learned
-
-This project provided hands-on experience across the complete software development lifecycle.
-
-I worked through:
-
-Requirement analysis
-Application architecture
-Database design
-Frontend development
-Backend development
-REST API design
-Authentication and authorization
-API integration
-CRUD implementation
-Testing
-Debugging
-Deployment
-Environment configuration
-Documentation
-
-I also used AI as a learning and productivity tool to explore concepts, review implementation approaches, and accelerate troubleshooting.
-
-However, AI did not replace the engineering decisions involved in designing the system, debugging issues, testing functionality, deploying the application, and validating the final result.
-
-📸 Screenshots
-
-Screenshots of the application's major workflows can be added here.
-
-Recommended screenshots:
-
-Landing Page
-Login
-Dashboard
-Lead Management
-Patient Management
-Appointment Management
-Treatment Management
-Payment Management
-Reports & Analytics
-
-Screenshots can be stored inside:
-
-docs/screenshots/
-⚠️ Limitations
-
-CareFlow is a portfolio-focused healthcare management application and is not intended to represent a production hospital information system.
-
-Important limitations include:
-
-No clinical validation
-No medical-device certification
-Limited compliance controls
-Limited audit infrastructure
-Portfolio-scale architecture
-No hospital-scale workload optimization
-Production healthcare environments would require stronger privacy and security controls
-🔮 Future Improvements
+CareFlow is an educational, portfolio-scale application rather than a production clinical information system. It has not undergone clinical validation or healthcare compliance assessment.
 
 Potential improvements include:
 
-Automated testing with CI/CD
-More comprehensive audit logging
-Advanced appointment scheduling
-Notification and reminder systems
-Improved analytics
-More granular permissions
-Enhanced database security policies
-Better observability and monitoring
-Automated backups and recovery workflows
-More comprehensive validation and testing
+- Automated tests and CI/CD pipelines.
+- Comprehensive audit logging and granular access permissions.
+- Appointment reminders and advanced scheduling.
+- Stronger database security policies, monitoring, and recovery workflows.
+- Enhanced analytics and scalability.
 
-These improvements are intentionally outside the current project scope.
+## Acknowledgements
 
-🌐 Project Links
-Live Application
+Developed as a Major Capstone Project during my Web Development Internship with **LaunchED Global**.
 
-https://careflow-green.vercel.app
+## Disclaimer
 
-Backend API
-
-https://careflow-i56g.onrender.com
-
-GitHub Repository
-
-https://github.com/santhipriyan2007/careflow
-
-🏆 Portfolio Highlights
-
-CareFlow demonstrates the ability to design, build, test, secure, and deploy a complete full-stack application.
-
-The project combines:
-
-Frontend Development
-
-→ React + Vite + Tailwind CSS
-
-Backend Development
-
-→ Node.js + Express.js + REST APIs
-
-Database Engineering
-
-→ PostgreSQL + Supabase
-
-Security
-
-→ JWT + bcrypt + RBAC
-
-Application Engineering
-
-→ CRUD + API Integration + Form Handling
-
-Deployment
-
-→ Vercel + Render
-
-Analytics
-
-→ Recharts + Dashboard Visualization
-
-⚖️ Disclaimer
-
-CareFlow is an educational and portfolio project developed to demonstrate software engineering and full-stack development skills.
-
-It is not intended to replace professional healthcare information systems, medical advice, clinical judgment, or certified healthcare management software.
-
-📄 License
-
-This project is currently provided for portfolio and educational purposes.
+CareFlow is intended for educational and portfolio demonstration purposes only. It should not be used to store real patient information or support clinical decisions without appropriate security, privacy, regulatory, and operational safeguards.
